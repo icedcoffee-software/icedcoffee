@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/icedcoffee-core",
+    "crates/icedcoffee-platform",
+    "crates/icedcoffee",
+]
+default-members = ["crates/icedcoffee"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+repository = "https://github.com/icedcoffee-software/icedcoffee"
+authors = ["icedcoffee contributors"]
+
+[workspace.dependencies]
+icedcoffee-core = { path = "crates/icedcoffee-core" }
+icedcoffee-platform = { path = "crates/icedcoffee-platform" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "fmt", "env-filter"] }
+zbus = { version = "6", default-features = false, features = ["tokio"] }
+tokio = { version = "1", default-features = false, features = ["rt", "macros", "time", "net", "sync", "io-util"] }
+x11rb = "0.14"
+iced = { version = "0.14", default-features = false, features = ["tiny-skia", "tokio", "crisp", "x11", "wayland"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
+panic = "unwind"
