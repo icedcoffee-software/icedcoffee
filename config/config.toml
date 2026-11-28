@@ -1,0 +1,57 @@
+# edge is top, bottom, left, or right
+[bar]
+edge = "top"
+thickness = 34
+margin = 6
+exclusive = true
+auto_hide = false
+auto_hide_ms = 400
+peek = 3
+
+[dock]
+enabled = false
+edge = "bottom"
+icon = 56
+pinned = []
+
+[launcher]
+enabled = true
+max_results = 8
+terminal = []
+prompt = "Search"
+
+[notifications]
+enabled = true
+width = 380
+timeout_ms = 5000
+max_visible = 4
+history = 50
+gap = 8
+
+# touch auto follows direct touch devices, on forces touch sizing, off keeps mouse defaults
+[input]
+touch = "auto"
+min_target = 44
+long_press_ms = 450
+swipe_px = 48
+double_tap_ms = 280
+slop_px = 8
+
+# mode auto shows the keyboard when touch is active and a field is focused
+[keyboard]
+enabled = true
+mode = "auto"
+layout = "qwerty"
+system = false
+height = 280
+
+[theme]
+name = "windows"
+
+[modules]
+left = ["launcher", "workspaces", "title"]
+center = ["clock"]
+right = ["network", "cpu", "memory", "battery", "keyboard", "notifications", "power"]
+
+[clock]
+format = "%H:%M"
