@@ -1,0 +1,14 @@
+[package]
+name = "icedcoffee-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+description = "X11 and Wayland session helpers for icedcoffee"
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
